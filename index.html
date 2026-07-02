@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajesh Potlia | Astrophysicist</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        space: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        spaceBlack: '#020208',
+                        nebulaBlue: '#0d1130',
+                        accentCyan: '#06b6d4',
+                        accentPurple: '#a855f7',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .glass-panel {
+            background: rgba(10, 10, 20, 0.45);
+            backdrop-filter: blur(12px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-panel:hover {
+            border-color: rgba(6, 182, 212, 0.4);
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.1);
+            transform: translateY(-2px);
+        }
+        .glow-text {
+            text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #e2e8f0 30%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-spaceBlack text-slate-100 font-sans selection:bg-accentCyan/30 selection:text-white overflow-x-hidden">
+
+    <!-- Interactive Space Starfield Canvas -->
+    <canvas id="starfield" class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none"></canvas>
+    
+    <!-- Ambient Nebulous Glows -->
+    <div class="fixed top-[-10%] left-[-10%] w-[50%] h-[50%] bg-purple-900/10 rounded-full blur-[150px] -z-20 pointer-events-none"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-cyan-950/15 rounded-full blur-[150px] -z-20 pointer-events-none"></div>
+
+    <!-- Navigation Header -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-spaceBlack/60 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#home" class="font-space font-bold tracking-widest text-lg text-accentCyan glow-text">R. POTLIA</a>
+            <nav class="hidden md:flex space-x-8 font-space text-sm tracking-wide">
+                <a href="#home" class="hover:text-accentCyan transition-colors">Home</a>
+                <a href="#about" class="hover:text-accentCyan transition-colors">About</a>
+                <a href="#research" class="hover:text-accentCyan transition-colors">Research</a>
+                <a href="#cosmology" class="hover:text-accentCyan transition-colors">Interactive Tool</a>
+                <a href="#contact" class="hover:text-accentCyan transition-colors">Contact</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <a href="mailto:rajesh@eso.org" class="text-sm px-4 py-2 rounded-full border border-accentCyan/30 hover:bg-accentCyan/10 transition-all font-space">
+                    <i class="fa-regular fa-envelope mr-2"></i>Email
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-6xl mx-auto px-6 pt-24 pb-12">
+
+        <!-- Hero Section -->
+        <section id="home" class="min-h-[85vh] flex flex-col justify-center py-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-accentCyan/10 border border-accentCyan/20 text-accentCyan text-xs tracking-wider uppercase font-space">
+                        <span class="w-2 h-2 rounded-full bg-accentCyan animate-ping"></span>
+                        <span>ESO / IMPRS PhD Researcher</span>
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-space font-bold leading-tight">
+                        <span class="text-gradient">Rajesh Potlia</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl font-space font-light text-slate-300">
+                        Investigating the <span class="text-accentCyan font-normal">Circumgalactic Medium</span> and <span class="text-accentCyan font-normal">Baryon Cycle</span> using Quasar Spectroscopy.
+                    </p>
+                    <p class="text-slate-400 max-w-xl leading-relaxed">
+                        I am an astrophysicist exploring the gaseous halos of galaxies. Leveraging high-resolution spectroscopic surveys and machine learning, I decode the cycle of gas feeding and feedback across cosmic time.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <a href="#research" class="px-6 py-3 bg-accentCyan hover:bg-cyan-500 text-spaceBlack font-semibold rounded-lg font-space transition-all shadow-lg shadow-accentCyan/20">
+                            Explore Research
+                        </a>
+                        <a href="https://orcid.org/0000-0001-7437-6172" target="_blank" class="px-6 py-3 border border-white/10 hover:border-white/20 rounded-lg font-space transition-all flex items-center space-x-2 bg-white/5">
+                            <i class="fa-brands fa-orcid text-green-500"></i>
+                            <span>ORCID Profile</span>
+                        </a>
+                    </div>
+                </div>
+                <!-- Abstract Cosmic Orbital Visualization -->
+                <div class="lg:col-span-5 flex justify-center items-center relative h-80 lg:h-[450px]">
+                    <div class="absolute w-72 h-72 border border-slate-700/30 rounded-full animate-[spin_20s_linear_infinite]">
+                        <div class="absolute top-0 left-1/2 w-4 h-4 bg-accentCyan rounded-full -translate-x-1/2 -translate-y-1/2 shadow-lg shadow-accentCyan"></div>
+                    </div>
+                    <div class="absolute w-52 h-52 border border-slate-700/40 rounded-full animate-[spin_12s_linear_infinite_reverse]">
+                        <div class="absolute bottom-0 left-1/2 w-3 h-3 bg-purple-500 rounded-full -translate-x-1/2 translate-y-1/2 shadow-lg shadow-purple-500"></div>
+                    </div>
+                    <div class="absolute w-32 h-32 border border-slate-700/20 rounded-full animate-[spin_6s_linear_infinite]">
+                        <div class="absolute top-1/2 right-0 w-2 h-2 bg-slate-300 rounded-full translate-x-1/2 -translate-y-1/2"></div>
+                    </div>
+                    <!-- Central Core -->
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-accentCyan to-accentPurple flex items-center justify-center shadow-2xl shadow-accentCyan/40">
+                        <i class="fa-solid fa-star text-spaceBlack text-sm"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 border-t border-white/5">
+            <h2 class="text-3xl font-space font-bold mb-12 flex items-center gap-3">
+                <span class="text-accentCyan">01.</span> Academic Profile
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+                <div class="md:col-span-4 flex flex-col items-center">
+                    <!-- Profile Card -->
+                    <div class="w-full glass-panel p-6 rounded-2xl text-center space-y-4">
+                        <div class="w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 flex items-center justify-center relative overflow-hidden">
+                            <!-- Placeholder avatar. Replace src with your photo once deployed -->
+                            <i class="fa-solid fa-user-astronaut text-5xl text-slate-500"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-space font-bold text-lg">Rajesh Potlia</h3>
+                            <p class="text-sm text-slate-400">PhD Candidate, Astrophysics</p>
+                        </div>
+                        <div class="pt-4 border-t border-white/5 space-y-2 text-sm text-left font-mono">
+                            <p class="flex justify-between"><span class="text-slate-500">Affiliation:</span> <span class="text-slate-300">ESO / LMU</span></p>
+                            <p class="flex justify-between"><span class="text-slate-500">Location:</span> <span class="text-slate-300">Munich, Germany</span></p>
+                            <p class="flex justify-between"><span class="text-slate-500">Office:</span> <span class="text-slate-300">E.4.25</span></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-8 space-y-6 leading-relaxed">
+                    <p class="text-lg text-slate-300">
+                        I study the diffuse cosmic ecosystems where galaxies grow. As a PhD candidate at the <strong>International Max Planck Research School (IMPRS) on Astrophysics</strong> at LMU Munich and the <strong>European Southern Observatory (ESO)</strong>, I analyze structural components of the Universe that cannot be easily imaged directly.
+                    </p>
+                    <p class="text-slate-400">
+                        My research journey began with a BS-MS from the <strong>Indian Institute of Science Education and Research (IISER), Mohali</strong> (graduated 2025). While my academic roots include exploring computational biophysics and molecular structure, my research evolved toward structural patterns on cosmic scales. Today, I combine observational astrophysics with state-of-the-art machine learning methodologies.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                        <div class="glass-panel p-4 rounded-xl">
+                            <h4 class="font-space font-semibold text-accentCyan mb-1">PhD Research Topic</h4>
+                            <p class="text-sm text-slate-400">Understanding Circumgalactic Medium and Baryon Cycle via Quasar Spectroscopy with 4MOST</p>
+                        </div>
+                        <div class="glass-panel p-4 rounded-xl">
+                            <h4 class="font-space font-semibold text-accentPurple mb-1">Advisors & Group</h4>
+                            <p class="text-sm text-slate-400">Supervised by Prof. Daniel Gruen (LMU/ESO) with the 4MOST Collaboration</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Research Section -->
+        <section id="research" class="py-24 border-t border-white/5">
+            <h2 class="text-3xl font-space font-bold mb-12 flex items-center gap-3">
+                <span class="text-accentCyan">02.</span> Core Interests & Research
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Interest Card 1 -->
+                <div class="glass-panel p-8 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="text-accentCyan text-3xl mb-6"><i class="fa-solid fa-circle-nodes"></i></div>
+                        <h3 class="font-space font-bold text-xl mb-3">Circumgalactic Medium</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Probing the massive gas reservoirs surrounding galactic disks. Mapping this diffuse material helps us understand how galaxies acquire baryons and return feedback to their wider cosmic environments.
+                        </p>
+                    </div>
+                    <div class="mt-6 flex flex-wrap gap-2">
+                        <span class="text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-400">#BaryonCycle</span>
+                        <span class="text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-400">#CGM</span>
+                    </div>
+                </div>
+                <!-- Interest Card 2 -->
+                <div class="glass-panel p-8 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="text-accentCyan text-3xl mb-6"><i class="fa-solid fa-wave-square"></i></div>
+                        <h3 class="font-space font-bold text-xl mb-3">Quasar Spectroscopy</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Using backlighting from hyper-luminous, high-redshift active galactic nuclei (quasars) to map intervening absorption line systems. This enables precise tomographic slices of diffuse gas density.
+                        </p>
+                    </div>
+                    <div class="mt-6 flex flex-wrap gap-2">
+                        <span class="text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-400">#4MOST</span>
+                        <span class="text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-400">#AbsorptionLines</span>
+                    </div>
+                </div>
+                <!-- Interest Card 3 -->
+                <div class="glass-panel p-8 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="text-accentCyan text-3xl mb-6"><i class="fa-solid fa-brain"></i></div>
+                        <h3 class="font-space font-bold text-xl mb-3">Astro-Machine Learning</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Deploying advanced machine learning and deep learning models to process large-scale spectrographic datasets, automatically identifying signatures of gas components amid noise.
+                        </p>
+                    </div>
+                    <div class="mt-6 flex flex-wrap gap-2">
+                        <span class="text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-400">#DeepLearning</span>
+                        <span class="text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-400">#Statistics</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Cosmology Tool Section -->
+        <section id="cosmology" class="py-24 border-t border-white/5">
+            <h2 class="text-3xl font-space font-bold mb-12 flex items-center gap-3">
+                <span class="text-accentCyan">03.</span> Interactive Cosmic Calculator
+            </h2>
+            <div class="glass-panel p-8 rounded-2xl max-w-3xl mx-auto space-y-6">
+                <div>
+                    <h3 class="font-space font-bold text-xl text-accentCyan mb-2">Redshift-to-Lookback Time Converter</h3>
+                    <p class="text-slate-400 text-sm">
+                        Cosmologists navigate space using redshift (<span class="italic font-mono">z</span>) as a proxy for both distance and history. Select a redshift below to numerically solve the cosmic timeline assuming Planck 2018 parameters ($H_0 = 67.4$ km/s/Mpc, $\Omega_m = 0.315$, $\Omega_\Lambda = 0.685$).
+                    </p>
+                </div>
+                <!-- Interactive Controls -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center pt-4">
+                    <div class="space-y-4">
+                        <label for="redshiftInput" class="block font-space text-sm tracking-wider">Redshift (z):</label>
+                        <div class="flex items-center space-x-4">
+                            <input type="range" id="redshiftSlider" min="0" max="10" step="0.1" value="2.0" class="w-full accent-accentCyan bg-slate-800 h-2 rounded-lg appearance-none cursor-pointer">
+                            <input type="number" id="redshiftInput" min="0" max="15" step="0.1" value="2.0" class="w-20 bg-slate-900 border border-white/10 text-center py-1.5 rounded text-accentCyan font-mono">
+                        </div>
+                    </div>
+                    <!-- Results Display -->
+                    <div class="p-6 bg-slate-900/60 border border-white/5 rounded-xl space-y-3 font-mono text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Lookback Time:</span>
+                            <span class="text-accentCyan font-bold" id="lookbackTime">10.43 Gyr</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Universe Age at emission:</span>
+                            <span class="text-slate-300" id="universeAge">3.37 Gyr</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Scale Factor (a):</span>
+                            <span class="text-slate-400" id="scaleFactor">0.33</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Selected Publications & CV -->
+        <section id="publications" class="py-24 border-t border-white/5">
+            <h2 class="text-3xl font-space font-bold mb-12 flex items-center gap-3">
+                <span class="text-accentCyan">04.</span> Selected Publications & Projects
+            </h2>
+            <div class="space-y-6">
+                <!-- Pub 1 -->
+                <div class="glass-panel p-6 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-2">
+                        <span class="text-xs font-mono text-accentCyan">Spectroscopy & Surveys</span>
+                        <h3 class="font-space font-bold text-lg">Understanding Circumgalactic Medium via Quasar Spectroscopy with 4MOST</h3>
+                        <p class="text-sm text-slate-400">Mapping the diffuse baryon cycle with high-resolution intervening absorption features using mock survey catalogs and cosmological simulations.</p>
+                        <p class="text-xs text-slate-500">R. Potlia, D. Gruen, et al. (In Prep. / Dissertation Project)</p>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <span class="px-3 py-1 rounded bg-slate-900 border border-white/5 text-xs text-slate-400 font-mono">4MOST</span>
+                    </div>
+                </div>
+
+                <!-- Pub 2 (Interdisciplinary Research) -->
+                <div class="glass-panel p-6 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-2">
+                        <span class="text-xs font-mono text-accentPurple">Biophysical Physics / Protein Folding</span>
+                        <h3 class="font-space font-bold text-lg">Left‐handed conformations of glycyl residues and protein aggregation</h3>
+                        <p class="text-sm text-slate-400">Collaborative study into the preferred left-handed conformations of glycyls at pathogenic sites, completed during BS-MS research at IISER Mohali.</p>
+                        <p class="text-xs text-slate-500">P. Mishra, R. Potlia, K.S. Sandhu | The FEBS Journal / Biochemistry</p>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <a href="https://doi.org/10.1111/febs.70092" target="_blank" class="px-4 py-2 bg-white/5 hover:bg-white/10 rounded-lg text-xs transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> DOI Link
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Coordinates -->
+        <section id="contact" class="py-24 border-t border-white/5">
+            <h2 class="text-3xl font-space font-bold mb-12 flex items-center gap-3">
+                <span class="text-accentCyan">05.</span> Academic Coordinates
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="space-y-6">
+                    <h3 class="font-space font-bold text-xl">Let's Connect</h3>
+                    <p class="text-slate-400 leading-relaxed">
+                        If you want to collaborate on the circumgalactic medium, baryon cycle, machine learning applications in astrophysics, or just discuss quasar spectroscopy, reach out using my office details or email.
+                    </p>
+                    <div class="space-y-4 font-mono text-sm">
+                        <div class="flex items-center gap-3 text-slate-300">
+                            <i class="fa-regular fa-envelope text-accentCyan w-5"></i>
+                            <a href="mailto:rajesh@eso.org" class="hover:underline">rajesh@eso.org</a>
+                        </div>
+                        <div class="flex items-center gap-3 text-slate-300">
+                            <i class="fa-solid fa-map-location-dot text-accentCyan w-5"></i>
+                            <span>Office E.4.25, ESO Garching, Germany</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-slate-300">
+                            <i class="fa-solid fa-phone text-accentCyan w-5"></i>
+                            <span>+49 (0)89 3200 6175</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Quick Contact Links -->
+                <div class="glass-panel p-8 rounded-2xl flex flex-col justify-center space-y-6">
+                    <h4 class="font-space font-bold text-lg text-slate-200">Digital Identity</h4>
+                    <div class="grid grid-cols-2 gap-4">
+                        <a href="https://orcid.org/0000-0001-7437-6172" target="_blank" class="flex items-center gap-3 p-3 bg-white/5 hover:bg-white/10 rounded-xl transition-all border border-white/5">
+                            <i class="fa-brands fa-orcid text-green-500 text-lg"></i>
+                            <span class="text-sm font-space">ORCID</span>
+                        </a>
+                        <a href="https://github.com" target="_blank" class="flex items-center gap-3 p-3 bg-white/5 hover:bg-white/10 rounded-xl transition-all border border-white/5">
+                            <i class="fa-brands fa-github text-slate-200 text-lg"></i>
+                            <span class="text-sm font-space">GitHub</span>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" class="flex items-center gap-3 p-3 bg-white/5 hover:bg-white/10 rounded-xl transition-all border border-white/5">
+                            <i class="fa-brands fa-linkedin text-blue-400 text-lg"></i>
+                            <span class="text-sm font-space">LinkedIn</span>
+                        </a>
+                        <a href="https://scholar.google.com" target="_blank" class="flex items-center gap-3 p-3 bg-white/5 hover:bg-white/10 rounded-xl transition-all border border-white/5">
+                            <i class="fa-solid fa-graduation-cap text-yellow-500 text-lg"></i>
+                            <span class="text-sm font-space">Scholar</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-8 text-center text-xs text-slate-500 font-mono">
+        <p>&copy; 2026 Rajesh Potlia. Hosted on GitHub Pages & deployed via Vercel.</p>
+    </footer>
+
+    <!-- Interactive Logic Scripts -->
+    <script>
+        // 1. Starfield Canvas Logic
+        const canvas = document.getElementById('starfield');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        const numStars = 100;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initStars();
+        }
+
+        class Star {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.3 + 0.3;
+                this.alpha = Math.random();
+                this.speed = Math.random() * 0.03 + 0.01;
+                const colors = ['#ffffff', '#a5f3fc', '#fef08a', '#c084fc'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = this.size * 2;
+                ctx.shadowColor = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+            update() {
+                this.alpha += this.speed;
+                if (this.alpha > 1 || this.alpha < 0) {
+                    this.speed = -this.speed;
+                }
+                // Gentle celestial drift
+                this.x += 0.04;
+                this.y -= 0.02;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+        }
+
+        function initStars() {
+            stars = [];
+            for (let i = 0; i < numStars; i++) {
+                stars.push(new Star());
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(2, 2, 8, 0.15)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            stars.forEach(star => {
+                star.update();
+                star.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        animate();
+
+        // 2. Cosmological Lookback Time Solver
+        // Simple numeric integration of lookback time using Planck 2018 parameters
+        const H0 = 67.4; 
+        const OmegaM = 0.315;
+        const OmegaL = 0.685;
+        const HubbleTime = 977.8 / H0; // Gyr (~14.5 Gyr)
+
+        function solveLookbackTime(z) {
+            if (z <= 0) return { lookback: 0, age: 13.8, scale: 1.0 };
+            
+            // Numerical integration via trapezoid rule
+            const steps = 150;
+            const h = z / steps;
+            let sum = 0;
+
+            const integrand = (x) => {
+                const E_z = Math.sqrt(OmegaM * Math.pow(1 + x, 3) + OmegaL);
+                return 1 / ((1 + x) * E_z);
+            };
+
+            for (let i = 0; i < steps; i++) {
+                const x1 = i * h;
+                const x2 = (i + 1) * h;
+                sum += 0.5 * (integrand(x1) + integrand(x2)) * h;
+            }
+
+            const lookback = HubbleTime * sum;
+            const ageOfUniverse = 13.8 - lookback; // Estimating Age ~ 13.8 Gyr
+            const scaleFactor = 1 / (1 + z);
+
+            return {
+                lookback: lookback.toFixed(2),
+                age: ageOfUniverse > 0 ? ageOfUniverse.toFixed(2) : "0.00",
+                scale: scaleFactor.toFixed(3)
+            };
+        }
+
+        const slider = document.getElementById('redshiftSlider');
+        const numberInput = document.getElementById('redshiftInput');
+        const lookbackText = document.getElementById('lookbackTime');
+        const ageText = document.getElementById('universeAge');
+        const scaleText = document.getElementById('scaleFactor');
+
+        function updateCosmology(val) {
+            const z = parseFloat(val);
+            const results = solveLookbackTime(z);
+            
+            lookbackText.innerText = `${results.lookback} Gyr`;
+            ageText.innerText = `${results.age} Gyr`;
+            scaleText.innerText = results.scale;
+        }
+
+        slider.addEventListener('input', (e) => {
+            numberInput.value = e.target.value;
+            updateCosmology(e.target.value);
+        });
+
+        numberInput.addEventListener('input', (e) => {
+            slider.value = e.target.value;
+            updateCosmology(e.target.value);
+        });
+
+        // Initialize values on load
+        updateCosmology(2.0);
+    </script>
+</body>
+</html>
